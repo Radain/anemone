@@ -1,0 +1,100 @@
+/* Built-in palettes and workspace backgrounds for Abyss and Beach. */
+
+:root,
+:root[data-theme="dark"] {
+  --bg-canvas: #000000;
+  --bg-surface: #0b0a12;
+  --bg-elevated: #141222;
+  --bg-header: #0f0d1a;
+  --bg-header-active: #18152b;
+  --bg-hover: #1e1a36;
+
+  --border-color: #241f3d;
+  --border-strong: #3c3366;
+
+  --text-primary: #ece9f7;
+  --text-secondary: #a8a2c4;
+  --text-muted: #6c668a;
+
+  --accent: #9b5de5;
+  --accent-muted: rgba(155, 93, 229, 0.22);
+  --danger: #ef6464;
+  --warning: #eab34b;
+  --success: #34d399;
+  --status-idle: #8f89ab;
+  --status-background: #5b7cfa;
+  --control-bg: rgba(155, 93, 229, 0.1);
+  --control-hover: rgba(155, 93, 229, 0.24);
+  --capsule-bg: rgba(16, 13, 28, 0.28);
+  --capsule-border: rgba(155, 93, 229, 0.28);
+  --capsule-btn-bg: rgba(20, 17, 36, 0.42);
+  --capsule-btn-hover: rgba(155, 93, 229, 0.3);
+  --window-control-bg: rgb(11 10 18 / 46%);
+  --window-control-hover: rgb(20 18 34 / 88%);
+  --window-control-ink: #f1eeff;
+  --window-drag-tint: rgb(236 233 247 / 5%);
+  --workspace-wallpaper:
+    repeating-radial-gradient(ellipse at 92% 116%,
+      transparent 0 44px, rgb(184 167 237 / 7%) 45px, transparent 46px 64px),
+    radial-gradient(ellipse at 84% 100%, #38285b 0%, transparent 58%),
+    radial-gradient(ellipse at 0% 12%, #19354a 0%, transparent 58%),
+    linear-gradient(150deg, #121423, #171526 55%, #1a172c);
+  --launcher-surface: linear-gradient(145deg, rgb(37 34 62 / 96%), rgb(20 20 35 / 95%));
+  --launcher-border: #52466e;
+  --launcher-shadow: 0 20px 60px rgb(6 7 15 / 52%);
+
+  --shadow-floating: 0 12px 34px rgba(0, 0, 0, 0.78);
+  --term-bg: #07060c;
+  --term-fg: #e7e3f5;
+  --term-cursor: #9b5de5;
+  --term-selection: rgba(155, 93, 229, 0.3);
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f5f7f8;
+  --bg-header: #f0f3f5;
+  --bg-header-active: #e4ecef;
+  --bg-hover: #e7f4f6;
+
+  --border-color: #d6dfe3;
+  --border-strong: #9fb4bd;
+
+  --text-primary: #11181e;
+  --text-secondary: #3e4e59;
+  --text-muted: #6c7d88;
+
+  --accent: #0eb7ca;
+  --accent-muted: rgba(14, 183, 202, 0.16);
+  --danger: #e24e2b;
+  --warning: #ef6c1e;
+  --success: #149e6b;
+  --status-idle: #73828c;
+  --status-background: #ef6c1e;
+  --control-bg: rgba(14, 183, 202, 0.09);
+  --control-hover: rgba(14, 183, 202, 0.2);
+  --capsule-bg: rgba(255, 255, 255, 0.34);
+  --capsule-border: rgba(17, 24, 30, 0.16);
+  --capsule-btn-bg: rgba(255, 255, 255, 0.62);
+  --capsule-btn-hover: rgba(14, 183, 202, 0.22);
+  --window-control-bg: rgb(255 255 255 / 54%);
+  --window-control-hover: rgb(255 255 255 / 94%);
+  --window-control-ink: #11181e;
+  --window-drag-tint: rgb(17 24 30 / 5%);
+  --workspace-wallpaper:
+    repeating-radial-gradient(ellipse at 92% 116%,
+      transparent 0 44px, rgb(36 113 122 / 9%) 45px, transparent 46px 64px),
+    radial-gradient(ellipse at 85% 102%, #9fd4cf 0%, transparent 59%),
+    radial-gradient(ellipse at 0% 9%, #efd0ab 0%, transparent 58%),
+    linear-gradient(150deg, #f8edda, #f1f3ea 55%, #d2e8e4);
+  --launcher-surface: linear-gradient(145deg, rgb(255 254 248 / 96%), rgb(237 249 247 / 93%));
+  --launcher-border: #b7cecc;
+  --launcher-shadow: 0 20px 60px rgb(35 82 85 / 18%);
+
+  --shadow-floating: 0 10px 28px rgba(17, 24, 30, 0.14);
+  --term-bg: #fcfdfd;
+  --term-fg: #11181e;
+  --term-cursor: #0eb7ca;
+  --term-selection: rgba(14, 183, 202, 0.22);
+}

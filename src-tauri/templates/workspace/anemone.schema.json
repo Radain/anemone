@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Managed by Anemone",
+  "title": "Anemone App Manifest",
+  "type": "object",
+  "required": ["id", "name"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Unique lowercase app identifier"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name shown in Anemone"
+    },
+    "version": {
+      "type": "string",
+      "default": "0.1.0"
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "runtime": {
+      "type": "string",
+      "enum": ["web", "process"],
+      "default": "web"
+    },
+    "entry": {
+      "type": ["string", "null"],
+      "description": "Relative HTML entry path for web apps (e.g. index.html or dist/index.html)"
+    },
+    "command": {
+      "type": ["string", "null"],
+      "description": "Command executed in app folder for process apps"
+    },
+    "port": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "mode": {
+      "type": ["string", "null"],
+      "enum": ["web", "console", null]
+    },
+    "allowBackground": {
+      "type": "boolean",
+      "default": true
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folders": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": ["path", "access"],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Workspace-relative path such as data/my-app or shared"
+              },
+              "access": {
+                "type": "string",
+                "enum": ["read", "read-write"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

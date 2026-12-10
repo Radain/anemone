@@ -1,0 +1,12 @@
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+src-tauri/target/
+
+# Local runtime workspace (auto-created by Anemone on first launch)
+AnemoneWorkspace/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

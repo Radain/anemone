@@ -1,0 +1,213 @@
+/* Base design tokens for Anemone.
+ * Structured as CSS custom properties so custom themes (AnemoneWorkspace/themes/)
+ * and customTokens in anemone.config.json can override any visual token cleanly.
+ */
+
+:root {
+  /* Corners */
+  --radius: 0px;
+  --window-radius: 4px;
+  --launcher-radius: 16px;
+  --launcher-list-radius: 8px;
+  --launcher-blur: 16px;
+
+  /* Typography */
+  --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-heading: 24px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --launcher-width: 480px;
+  --launcher-list-height: 192px;
+  --launcher-target-height: 40px;
+  --control-size: 26px;
+  --control-icon-size: 14px;
+  --floating-control-size: 28px;
+  --floating-control-gap: 4px;
+  --floating-control-clearance: calc(var(--space-md) + var(--floating-control-size));
+  --floating-status-inset: 1px;
+  --control-radius: 9999px;
+  --capsule-padding: 4px;
+  --titlebar-height: 46px;
+  --titlebar-action-width: 44px;
+  --titlebar-logo-size: 24px;
+  --shortcut-group-min-size: calc(var(--floating-control-size) + 2 * var(--capsule-padding) + 2px);
+  --window-gap: 6px;
+  --status-size: 14px;
+  --rail-status-size: 10px;
+  --theme-icon-size: 20px;
+  --theme-picker-width: 248px;
+  --app-picker-width: 288px;
+  --theme-motion: 260ms;
+  --window-control-size: 20px;
+  --window-chrome-height: 24px;
+  --window-drag-height: 24px;
+  --focus-ring: 2px solid var(--accent);
+  --focus-ring-inset: -2px;
+
+  --dock-header-height: 32px;
+  --splitter-size: 4px;
+
+  /* Dynamic custom theme image variables (populated by AnemoneStore) */
+  --theme-canvas-image: none;
+  --theme-sidebar-image: none;
+  --theme-sidebar-rail-image: none;
+  --theme-topbar-image: none;
+  --theme-image-rendering: auto;
+  --theme-bg-size: cover;
+  --theme-bg-repeat: no-repeat;
+  --theme-bg-position: center;
+  --theme-bar-overlay: transparent;
+
+  /* Semantic accents (overridden per theme in themes.css) */
+  --accent: #2dd4bf;
+  --accent-muted: rgba(45, 212, 191, 0.16);
+  --danger: #ef6464;
+  --warning: #e59c3c;
+  --success: #34c77b;
+}
+
+:root[data-custom-theme] {
+  --control-size: 24px;
+  --theme-icon-size: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: var(--radius);
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-md);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--control-size);
+  background: var(--control-bg);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--control-hover);
+}
+
+button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-inset);
+}
+
+.floating-control {
+  width: var(--floating-control-size);
+  height: var(--floating-control-size);
+  flex: none;
+  padding: 0;
+  border-radius: var(--control-radius);
+  pointer-events: auto;
+  color: var(--text-primary);
+  background: var(--capsule-btn-bg);
+  border-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.floating-control:hover:not(:disabled),
+.floating-control:focus-visible {
+  background: var(--capsule-btn-hover);
+  border-color: var(--accent);
+}
+
+.floating-control[aria-pressed='true'] {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+}
+
+.floating-popover {
+  position: fixed;
+  inset: auto;
+  top: calc(var(--popover-y) + var(--space-xs));
+  max-height: calc(100dvh - var(--popover-y) - var(--space-md));
+  margin: 0;
+  padding: var(--space-sm);
+  overflow: auto;
+  pointer-events: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--window-radius);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-floating);
+}
+
+.control-icon {
+  width: var(--control-icon-size);
+  height: var(--control-icon-size);
+  flex: none;
+}
+
+.app-status {
+  flex: none;
+  width: var(--status-size);
+  height: var(--status-size);
+  color: var(--status-idle);
+}
+
+.app-status.active {
+  color: var(--success);
+}
+
+.app-status.background {
+  color: var(--status-background);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+  padding: 5px 8px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
