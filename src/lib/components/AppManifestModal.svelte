@@ -14,10 +14,12 @@
   let mode = $state<'web' | 'console'>('console');
   let allowBackground = $state(true);
   let folders = $state<Array<{ path: string; access: FolderAccess }>>([]);
+  let confirmDelete = $state(false);
 
   $effect(() => {
     const editing = anemone.editingManifest;
     if (!editing) return;
+    confirmDelete = false;
     const m = editing.manifest;
     id = m.id;
     name = m.name;
@@ -188,6 +190,22 @@
       </div>
 
       <footer class="modal-foot">
+        <button
+          type="button"
+          class="action-btn danger-btn"
+          onclick={() => {
+            if (!anemone.editingManifest) return;
+            if (confirmDelete) {
+              void anemone.deleteAppFolder(anemone.editingManifest.folderName);
+            } else {
+              confirmDelete = true;
+            }
+          }}
+        >
+          <ControlIcon name={confirmDelete ? 'check' : 'trash'} />
+          {anemone.t(confirmDelete ? 'manifest.deleteConfirm' : 'manifest.delete')}
+        </button>
+        <div class="foot-spacer"></div>
         <button type="button" class="action-btn" onclick={close}>
           <ControlIcon name="close" />
           {anemone.t('manifest.cancel')}
@@ -347,5 +365,14 @@
   .action-btn.primary {
     border-color: var(--accent);
     background: var(--accent-muted);
+  }
+
+  .action-btn.danger-btn {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .foot-spacer {
+    flex: 1;
   }
 </style>

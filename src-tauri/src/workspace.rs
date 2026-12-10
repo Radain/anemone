@@ -980,6 +980,24 @@ pub fn import_folder_into_apps(root: &Path, source: &Path) -> Result<String, Str
     Ok(base_name)
 }
 
+pub fn delete_app_folder(root: &Path, folder_name: &str) -> Result<Option<String>, String> {
+    validate_folder_name(folder_name)?;
+    let app_dir = root.join("apps").join(folder_name);
+    if !app_dir.is_dir() {
+        return Err(format!("App folder '{folder_name}' does not exist."));
+    }
+
+    let app_id = fs::read_to_string(app_dir.join("anemone.json"))
+        .ok()
+        .and_then(|raw| serde_json::from_str::<AppManifest>(&raw).ok())
+        .map(|m| m.id);
+
+    fs::remove_dir_all(&app_dir)
+        .map_err(|e| format!("Failed removing 'apps/{folder_name}': {e}"))?;
+
+    Ok(app_id)
+}
+
 pub(crate) fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<(), String> {
     fs::create_dir_all(dst).map_err(|e| format!("Failed creating {}: {e}", dst.display()))?;
     for entry in fs::read_dir(src).map_err(|e| format!("Failed reading {}: {e}", src.display()))? {
@@ -1414,5 +1432,24 @@ mod tests {
         assert_eq!(themes[0].assets.canvas.as_deref(), Some("canvas.png"));
         assert_eq!(themes[0].assets.sidebar.as_deref(), Some("sidebar.png"));
         assert_eq!(themes[0].assets.topbar, None);
+    }
+
+    #[test]
+    fn delete_app_folder_removes_only_apps_child() {
+        let temp = TempDirGuard::new("delete_app");
+        let ws = temp.path().join("ws");
+        ensure_workspace_layout(&ws).unwrap();
+
+        let dup = ws.join("apps").join("dup-app");
+        fs::create_dir_all(&dup).unwrap();
+        fs::write(dup.join("index.html"), "<h1>hi</h1>").unwrap();
+
+        assert!(delete_app_folder(&ws, "../data").is_err());
+        assert!(delete_app_folder(&ws, "..").is_err());
+        assert!(delete_app_folder(&ws, "nonexistent").is_err());
+
+        delete_app_folder(&ws, "dup-app").unwrap();
+        assert!(!dup.exists());
+        assert!(ws.join("data").is_dir());
     }
 }

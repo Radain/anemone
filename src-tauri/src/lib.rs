@@ -99,6 +99,26 @@ fn create_blank_app(
 }
 
 #[tauri::command]
+fn delete_app_folder(
+    state: State<'_, AppState>,
+    folder_name: String,
+) -> Result<WorkspaceSnapshot, String> {
+    if let Ok(raw) = std::fs::read_to_string(
+        state
+            .workspace_root
+            .join("apps")
+            .join(&folder_name)
+            .join("anemone.json"),
+    ) {
+        if let Ok(manifest) = serde_json::from_str::<AppManifest>(&raw) {
+            let _ = state.processes.stop_process(&manifest.id);
+        }
+    }
+    workspace::delete_app_folder(&state.workspace_root, &folder_name)?;
+    workspace::scan_workspace(&state.workspace_root, &state.server_url)
+}
+
+#[tauri::command]
 fn open_workspace_folder(state: State<'_, AppState>, rel_path: Option<String>) -> Result<(), String> {
     let target = match rel_path {
         Some(rel) if !rel.trim().is_empty() => {
@@ -232,6 +252,7 @@ pub fn run() {
             list_github_repo_branches,
             import_github_app,
             create_blank_app,
+            delete_app_folder,
             open_workspace_folder,
             start_app_process,
             stop_app_process,

@@ -31,6 +31,9 @@ export const api = {
   createBlankApp: (folderName: string, name: string, runtime: string) =>
     invoke<WorkspaceSnapshot>('create_blank_app', { folderName, name, runtime }),
 
+  deleteAppFolder: (folderName: string) =>
+    invoke<WorkspaceSnapshot>('delete_app_folder', { folderName }),
+
   openWorkspaceFolder: (relPath?: string) =>
     invoke<void>('open_workspace_folder', { relPath: relPath ?? null }),
 

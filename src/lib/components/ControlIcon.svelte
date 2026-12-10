@@ -28,6 +28,7 @@
     'dock-right': 'M3 4h18v16H3z M15 4v16',
     'download': 'M12 4v11m0 0-4-4m4 4 4-4 M4 19h16',
     'git-branch': 'M6 4v12 M18 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M18 9a9 9 0 0 1-9 9',
+    'trash': 'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v5 M14 11v5',
   } as const;
 </script>
 

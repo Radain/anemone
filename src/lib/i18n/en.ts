@@ -29,6 +29,8 @@ export const en = {
   'common.dismiss': 'Dismiss',
   'bar.processRuntime': 'PROC',
   'bar.configureApp': 'Configure app',
+  'bar.deletePending': 'Delete pending folder',
+  'bar.deleteConfirm': 'Click again to confirm deletion',
   'bar.restore': 'Restore',
   'bar.stop': 'Stop',
 
@@ -113,6 +115,8 @@ export const en = {
   'manifest.readWrite': 'Read & Write',
   'manifest.cancel': 'Cancel',
   'manifest.save': 'Save Manifest',
+  'manifest.delete': 'Delete Folder',
+  'manifest.deleteConfirm': 'Confirm Delete',
 
   // Create blank app modal
   'create.title': 'Create App Folder',

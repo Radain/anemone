@@ -31,6 +31,8 @@ export const es: Record<TranslationKey, string> = {
   'common.dismiss': 'Cerrar aviso',
   'bar.processRuntime': 'PROC',
   'bar.configureApp': 'Configurar app',
+  'bar.deletePending': 'Eliminar carpeta pendiente',
+  'bar.deleteConfirm': 'Haz clic de nuevo para confirmar el borrado',
   'bar.restore': 'Restaurar',
   'bar.stop': 'Detener',
 
@@ -115,6 +117,8 @@ export const es: Record<TranslationKey, string> = {
   'manifest.readWrite': 'Lectura y escritura',
   'manifest.cancel': 'Cancelar',
   'manifest.save': 'Guardar manifiesto',
+  'manifest.delete': 'Eliminar carpeta',
+  'manifest.deleteConfirm': 'Confirmar borrado',
 
   // Create blank app modal
   'create.title': 'Crear carpeta de app',

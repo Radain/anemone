@@ -694,6 +694,22 @@ class AnemoneStore {
     return result.folderName;
   }
 
+  async deleteAppFolder(folderName: string): Promise<void> {
+    try {
+      const toClose = this.windows.filter((w) => w.folderName === folderName);
+      for (const win of toClose) {
+        this.closeWindow(win.uid);
+      }
+      const snap = await api.deleteAppFolder(folderName);
+      this.applySnapshot(snap);
+      if (this.editingManifest?.folderName === folderName) {
+        this.editingManifest = null;
+      }
+    } catch (err) {
+      this.errorBanner = String(err);
+    }
+  }
+
   async createBlankApp(folderName: string, name: string, runtime: 'web' | 'process'): Promise<void> {
     try {
       const snap = await api.createBlankApp(folderName, name, runtime);

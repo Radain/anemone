@@ -10,6 +10,7 @@
   const expandAction = $derived(anemone.t(expanded ? 'bar.collapse' : 'bar.expand'));
   let appsButton: HTMLButtonElement;
   let appsMenu: HTMLElement;
+  let confirmPendingDelete = $state<string | null>(null);
 
   function pendingReasonLabel(reason: PendingReason): string {
     if (reason === 'duplicate-id') return anemone.t('pending.reasonDuplicate');
@@ -135,11 +136,28 @@
     {#if anemone.pendingApps.length}
       <h3>{anemone.t('bar.pending')}</h3>
       {#each anemone.pendingApps as pending (pending.folderName)}
+        {@const confirming = confirmPendingDelete === pending.folderName}
         <div class="menu-row">
           <button type="button" title={pendingReasonLabel(pending.reason)}
-            onclick={() => { appsMenu.hidePopover(); anemone.openPendingReview(pending); }}>
+            onclick={() => { confirmPendingDelete = null; appsMenu.hidePopover(); anemone.openPendingReview(pending); }}>
             <ControlIcon name="review" />
             <span>{pending.folderName} · {pendingReasonLabel(pending.reason)}</span>
+          </button>
+          <button
+            type="button"
+            class:danger-confirm={confirming}
+            title={anemone.t(confirming ? 'bar.deleteConfirm' : 'bar.deletePending')}
+            aria-label={`${anemone.t(confirming ? 'bar.deleteConfirm' : 'bar.deletePending')}: ${pending.folderName}`}
+            onclick={() => {
+              if (confirming) {
+                confirmPendingDelete = null;
+                void anemone.deleteAppFolder(pending.folderName);
+              } else {
+                confirmPendingDelete = pending.folderName;
+              }
+            }}
+          >
+            <ControlIcon name={confirming ? 'check' : 'trash'} />
           </button>
         </div>
       {/each}
@@ -223,6 +241,11 @@
 
   .pending {
     color: var(--warning);
+  }
+
+  .danger-confirm {
+    color: var(--danger);
+    border-color: var(--danger);
   }
 
   .apps-menu {
