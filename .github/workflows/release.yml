@@ -42,7 +42,8 @@ jobs:
           releaseName: 'Anemone ${{ github.ref_name }} (Beta)'
           releaseBody: |
             **Beta / Unstable Release** — Use at your own risk.
-            Download the Windows installer (`.msi` or `-setup.exe`) below.
+            See [CHANGELOG.md](https://github.com/Radain/anemone/blob/main/CHANGELOG.md) for bug fixes and changes in this version.
+            Download the Windows installer (`-setup.exe` recommended for per-user install, or `.msi`) below.
           releaseDraft: false
           prerelease: true
           args: --bundles msi,nsis
