@@ -80,6 +80,7 @@ Licensed under the **[MIT License](LICENSE)**. You are free to fork, modify, red
 
 ## Documentation
 
+- [CHANGELOG.md](CHANGELOG.md) — Release history, new features, and bug fixes.
 - [AGENTS.md](AGENTS.md) — Developer guide, build commands, conventions, and pitfalls.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — System architecture, Tauri IPC, HTTP/SDK APIs, and security model.
 - [src-tauri/templates/workspace/AGENTS.md](src-tauri/templates/workspace/AGENTS.md) — Workspace rules synced for AI agents building apps inside `AnemoneWorkspace/`.

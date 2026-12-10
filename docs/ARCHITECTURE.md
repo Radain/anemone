@@ -46,7 +46,10 @@ flowchart LR
 | `save_workspace_config` | Persists `anemone.config.json` and returns refreshed snapshot |
 | `save_app_manifest` | Validates unique app ID & folder permissions, creates permitted `data/`/`shared/` dirs, writes `anemone.json` |
 | `import_app_folder` | Copies an external folder into `apps/` (rejecting overlaps & existing folder names) and returns `{ snapshot, folderName }` |
+| `list_github_repo_branches` | Lists branches of a public GitHub repository (`owner/repo` or URL) via GitHub REST API |
+| `import_github_app` | Downloads and extracts a GitHub repository/branch tarball into `apps/<id>` and returns `{ snapshot, folderName }` |
 | `create_blank_app` | Scaffolds a minimal `web` or `process` app inside `apps/` + `data/` |
+| `delete_app_folder` | Stops any running process for the app and deletes `apps/<folderName>` (preserving `data/`) |
 | `open_workspace_folder` | Opens `AnemoneWorkspace` (or a validated relative subfolder) in the OS file explorer |
 | `start_app_process` | Spawns a `process` app (`cmd /C <command>`) with `ANEMONE_*` and `PORT` env vars |
 | `stop_app_process` | Terminates the process tree (`taskkill /F /T` on Windows) |
