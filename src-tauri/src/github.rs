@@ -171,7 +171,7 @@ fn run_curl(extra_args: &[&str]) -> Result<std::process::Output, String> {
     let mut args: Vec<String> = vec!["-fsSL".to_string()];
     #[cfg(windows)]
     {
-        args.push("--ssl-best-effort".to_string());
+        args.push("--ssl-revoke-best-effort".to_string());
     }
     if let Ok(ca) = std::env::var("SSL_CERT_FILE") {
         let ca_trimmed = ca.trim();
@@ -281,24 +281,34 @@ impl Drop for TempDirGuard {
     }
 }
 
+fn resolve_repo_and_branch(
+    repo_input: &str,
+    branch_override: Option<&str>,
+) -> Result<ParsedGitHubRepo, String> {
+    if let Some(b) = branch_override.map(str::trim).filter(|s| !s.is_empty()) {
+        if b.contains("github.com/") || b.starts_with("http://") || b.starts_with("https://") {
+            return parse_github_repo_input(b);
+        }
+        let mut parsed = parse_github_repo_input(repo_input)?;
+        if !is_valid_branch_name(b) {
+            return Err("Invalid branch name.".to_string());
+        }
+        parsed.branch = Some(b.to_string());
+        return Ok(parsed);
+    }
+    parse_github_repo_input(repo_input)
+}
+
 pub fn import_app_from_github(
     workspace_root: &Path,
     repo_input: &str,
     branch_override: Option<&str>,
 ) -> Result<String, String> {
-    let parsed = parse_github_repo_input(repo_input)?;
+    let parsed = resolve_repo_and_branch(repo_input, branch_override)?;
 
-    let branch = match branch_override.map(str::trim).filter(|s| !s.is_empty()) {
-        Some(b) => {
-            if !is_valid_branch_name(b) {
-                return Err("Invalid branch name.".to_string());
-            }
-            b.to_string()
-        }
-        None => match parsed.branch {
-            Some(b) => b,
-            None => fetch_default_branch(&parsed.owner, &parsed.repo)?,
-        },
+    let branch = match parsed.branch {
+        Some(b) => b,
+        None => fetch_default_branch(&parsed.owner, &parsed.repo)?,
     };
 
     let nonce = SystemTime::now()
@@ -471,5 +481,21 @@ mod tests {
     fn sanitizes_branch_folder_names() {
         assert_eq!(sanitize_folder_name("marin-elefan"), "marin-elefan");
         assert_eq!(sanitize_folder_name("Apps/My Tool!"), "apps-my-tool");
+    }
+
+    #[test]
+    fn resolves_full_url_pasted_into_branch_box() {
+        assert_eq!(
+            resolve_repo_and_branch(
+                "Radain/anemone-apps",
+                Some("https://github.com/Radain/anemone-apps/tree/marin-elefan")
+            )
+            .unwrap(),
+            ParsedGitHubRepo {
+                owner: "Radain".into(),
+                repo: "anemone-apps".into(),
+                branch: Some("marin-elefan".into()),
+            }
+        );
     }
 }
